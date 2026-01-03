@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>His&Hers - Premium Jackets</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-navbar">
+        <div class="container">
+            <div class="logo">His&Hers</div>
+            <ul>
+                <li><a href="#hero-section" class="active">HOME</a></li>
+                <li><a href="#product-grid-section">SHOP</a></li>
+                <li><a href="#enquiry-section">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="hero-section" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <img src="assets/thumbnail.png" alt="Hero Thumbnail" class="hero-thumbnail">
+                <div class="hero-text-content">
+                    <h1>PREMIUM<br>JACKETS</h1>
+                    <h3>Elevate Your Wardrobe</h3>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Placeholder for two models wearing hoodies -->
+            </div>
+        </div>
+    </section>
+
+    <section id="product-grid-section" class="product-grid-section">
+        <div class="container">
+            <div class="product-card">
+                <img src="assets/jacket1.png" alt="Jacket 1" class="product-image">
+                <p class="price">$149.99</p>
+                <button class="about-btn" data-jacket-id="jacket1">About</button>
+            </div>
+            <div class="product-card">
+                <img src="assets/jacket2.png" alt="Jacket 2" class="product-image">
+                <p class="price">$149.99</p>
+                <button class="about-btn" data-jacket-id="jacket2">About</button>
+            </div>
+            <div class="product-card">
+                <img src="assets/jacket3.png" alt="Jacket 3" class="product-image">
+                <p class="price">$149.99</p>
+                <button class="about-btn" data-jacket-id="jacket3">About</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="enquiry-section" class="enquiry-section">
+        <div class="container">
+            <h2>Enquire to Purchase</h2>
+            <p>Interested in a jacket? Send us your details and we’ll get in touch.</p>
+            <form id="enquiryForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="jacketSelect">Select Jacket</label>
+                    <select id="jacketSelect" name="jacketSelect" required>
+                        <option value="">--Please choose an option--</option>
+                        <option value="jacket1">Jacket 1 - $149.99</option>
+                        <option value="jacket2">Jacket 2 - $149.99</option>
+                        <option value="jacket3">Jacket 3 - $149.99</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sizeSelect">Size</label>
+                    <select id="sizeSelect" name="sizeSelect" required>
+                        <option value="">--Please choose an option--</option>
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5"></textarea>
+                </div>
+                <button type="submit" class="send-enquiry-btn">SEND ENQUIRY</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- EmailJS CDN -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("YOUR_EMAILJS_PUBLIC_KEY");
+        })();
+    </script>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img src="" alt="Jacket Image" id="modalJacketImage">
+                </div>
+                <div class="modal-details-container">
+                    <h3 id="modalJacketName"></h3>
+                    <p class="modal-price" id="modalJacketPrice"></p>
+                    <p id="modalJacketDescription"></p>
+                    <button class="modal-close-btn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
